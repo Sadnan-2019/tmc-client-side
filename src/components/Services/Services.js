@@ -20,7 +20,7 @@ const Services = () => {
   }, []);
 
   return (
-    <section className="bg-white py-16 lg:py-24 text-slate-900 relative">
+    <section className="  text-slate-900 relative">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         
         {/* Section Header */}

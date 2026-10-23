@@ -48,7 +48,7 @@ const Doctors = () => {
   const departments = ["All", "Orthopedics", "Gynecology", "Nephrology", "Medicine"];
 
   return (
-    <section className="bg-white py-16 lg:py-24 text-slate-900 relative">
+    <section className=" py-16 lg:py-24 text-slate-900 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         
         {/* Section Header */}

@@ -51,7 +51,7 @@ const Faq = () => {
   };
 
   return (
-    <section className="bg-white py-16 lg:py-24 text-slate-900 relative">
+    <section className="   lg:py-12 text-slate-900 relative">
       {/* Insert JSON-LD FAQ Schema for SEO */}
       <script
         type="application/ld+json"

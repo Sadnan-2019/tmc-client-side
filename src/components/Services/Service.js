@@ -14,7 +14,7 @@ const Service = ({ doctor }) => {
     >
       <div>
         {/* Icon / Image Container with Soft Emerald Tint */}
-        <div className="w-14 h-14 rounded-xl bg-emerald-50 border border-emerald-100 flex items-center justify-center mb-5 p-2.5 group-hover:bg-emerald-600 transition-colors duration-300">
+        <div className="w-14 h-14 rounded-xl   border border-emerald-100 flex items-center justify-center mb-5 p-2.5  bg-emerald-600 transition-colors duration-300">
           <img
             src={imageUrl}
             alt={dept_name || "Department Icon"}
