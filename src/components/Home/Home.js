@@ -15,6 +15,8 @@ import PaginatedTable from "../PaginatedTable/PaginatedTable";
 import HomeFacility from "../OurFacility/HomeFacility";
 import QuickActions from "./QuickActions/QuickActions";
 import AboutTMC from "../About/AboutTMC";
+import HealthPackages from "../HealthCheckup/HealthPackages";
+import Faq from "../Faq/Faq";
 
 // import New from '../New/New';
 
@@ -30,12 +32,14 @@ const Home = () => {
       {/* <Info></Info> */}
       <Services></Services>
       <Doctors></Doctors>
+      <HealthPackages></HealthPackages>
       <Equipment></Equipment>
       {/* <Makeappoinment></Makeappoinment> */}
       {/* <OurFacility></OurFacility> */}
       {/* <HomeFacility></HomeFacility> */}
       <Tstimoniel></Tstimoniel>
 <Contact></Contact>
+<Faq></Faq>
       {/* <ScrollSmoother></ScrollSmoother> */}
       
       {/* <Business></Business> */}

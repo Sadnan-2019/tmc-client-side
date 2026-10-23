@@ -20,8 +20,8 @@ const Doctor = ({ doctor }) => {
 
           {/* Text Section */}
           <div className="text-center mt-2 flex-grow">
-            <h2 className="font-semibold text-white">{name}</h2>
-            <p className="text-white">{speciality}</p>
+            <h2 className="font-semibold text-black">{name}</h2>
+            <p className="text-black">{speciality}</p>
           </div>
 
           {/* Button Section */}
