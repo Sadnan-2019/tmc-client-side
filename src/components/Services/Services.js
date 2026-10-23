@@ -1,53 +1,59 @@
-import React, { useEffect, useRef, useState } from "react";
-
+import React, { useEffect, useState } from "react";
 import Service from "./Service";
-import gsap from "gsap";
-
 import "./Services.css";
+
 const Services = () => {
-  const [doctors, setDoctors] = useState([]);
-  // let i = 1;
+  const [departments, setDepartments] = useState([]);
+  const [loading, setLoading] = useState(true);
+
   useEffect(() => {
     fetch(`https://tmc-server-side-theta.vercel.app/all-department`)
       .then((res) => res.json())
-      .then((data) => setDoctors(data));
+      .then((data) => {
+        setDepartments(data);
+        setLoading(false);
+      })
+      .catch((err) => {
+        console.error("Error fetching departments:", err);
+        setLoading(false);
+      });
   }, []);
 
   return (
-    <div className="bg-gradient-to-r from-[#157A90] via-[#160a2c] to-[#157A90] text-black ">
-      <div className="">
-        <section
-          id="features"
-          class="container mx-auto px-4 space-y-6   py-8 dark:bg-transparent md:py-12 lg:py-20"
-        >
-          <div class="mx-auto flex max-w-[58rem] flex-col items-center space-y-4 text-center">
-            <h2
-              class="font-bold text-3xl leading-[1.1] sm:text-3xl md:text-6xl text-white"
-              // data-aos="fade-up"
-              // data-aos-offset="200"
-              // data-aos-delay="50"
-              // data-aos-duration="1000"
-              // data-aos-easing="ease-in-out"
-              // data-aos-mirror="true"
-              // data-aos-once="false"
-            >
-              Our Department
-            </h2>
-          </div>
+    <section className="bg-white py-16 lg:py-24 text-slate-900 relative">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+        
+        {/* Section Header */}
+        <div className="mx-auto flex max-w-3xl flex-col items-center space-y-4 text-center">
+          <span className="bg-emerald-50 text-emerald-700 border border-emerald-200 px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold tracking-wide">
+            Medical Expertise
+          </span>
+          <h2 className="font-black text-3xl sm:text-4xl lg:text-5xl tracking-tight leading-[1.1] text-slate-900">
+            Our Specialized Departments
+          </h2>
+          <p className="text-slate-600 text-sm sm:text-base max-w-xl">
+            Explore our comprehensive medical specialties staffed by expert consultants and equipped with advanced technology.
+          </p>
+        </div>
 
-          <div id="smooth-wrapper">
-            <div
-              id="smooth-content "
-              class="scroll-container  mx-auto grid justify-center gap-4 sm:grid-cols-2 md:max-w-[64rem] md:grid-cols-3"
-            >
-              {doctors.map((doctor) => (
-                <Service doctor={doctor} key={doctor._id}></Service>
-              ))}
-            </div>
+        {/* Loading State */}
+        {loading ? (
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 max-w-6xl mx-auto">
+            {[1, 2, 3, 4, 5, 6].map((n) => (
+              <div key={n} className="bg-slate-100 rounded-2xl h-64 animate-pulse p-6 border border-slate-200" />
+            ))}
           </div>
-        </section>
+        ) : (
+          /* Departments Grid Container */
+          <div className="mx-auto grid justify-center gap-6 sm:grid-cols-2 lg:grid-cols-3 max-w-7xl">
+            {departments.map((doctor) => (
+              <Service doctor={doctor} key={doctor._id || doctor.dept_name} />
+            ))}
+          </div>
+        )}
+
       </div>
-    </div>
+    </section>
   );
 };
 

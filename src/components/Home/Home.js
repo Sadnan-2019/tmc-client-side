@@ -13,6 +13,8 @@ import Equipment from "../Equipment/Equipment";
 import Contact from "../Contact/Contact";
 import PaginatedTable from "../PaginatedTable/PaginatedTable";
 import HomeFacility from "../OurFacility/HomeFacility";
+import QuickActions from "./QuickActions/QuickActions";
+import AboutTMC from "../About/AboutTMC";
 
 // import New from '../New/New';
 
@@ -22,6 +24,8 @@ const Home = () => {
       {/* <h2>This is home</h2>  */}
 
       <Banner className=""></Banner>
+      <QuickActions></QuickActions>
+      <AboutTMC></AboutTMC>
       {/* <PaginatedTable></PaginatedTable> */}
       {/* <Info></Info> */}
       <Services></Services>

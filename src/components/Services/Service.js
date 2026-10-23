@@ -1,43 +1,44 @@
 import React from "react";
+import { Link } from "react-router-dom";
+import { ArrowRight } from "lucide-react";
 import "./Service.css";
-const Service = (props) => {
-  const { _id, dept_name,description, imageUrl } = props.doctor;
+
+const Service = ({ doctor }) => {
+  // Destructure with fallback safety
+  const { _id, dept_name, description, imageUrl } = doctor;
+
   return (
-    <div>
-      <div 
-    //   data-aos="fade-up"
-    // data-aos-offset="200"
-    // data-aos-delay="50"
-    // data-aos-duration="1000"
-    // data-aos-easing="ease-in-out"
-    // data-aos-mirror="true"
-    // data-aos-once="false"
-    // data-aos-anchor-placement="top-center"
-      class="relative overflow-hidden rounded-lg border   select-none hover:shadow hover:shadow-teal-200 p-2">
-        <div class="flex h-[200px] flex-col justify-between rounded-md p-6">
-          {/* <svg viewBox="0 0 24 24" class=""> */}
+    <Link
+      to={`/department/${_id || dept_name?.toLowerCase().replace(/\s+/g, "-")}`}
+      className="group relative bg-white hover:bg-slate-50 rounded-2xl border border-slate-200 hover:border-emerald-500 p-6 transition-all duration-300 hover:-translate-y-1.5 shadow-sm hover:shadow-xl flex flex-col justify-between h-full"
+    >
+      <div>
+        {/* Icon / Image Container with Soft Emerald Tint */}
+        <div className="w-14 h-14 rounded-xl bg-emerald-50 border border-emerald-100 flex items-center justify-center mb-5 p-2.5 group-hover:bg-emerald-600 transition-colors duration-300">
           <img
             src={imageUrl}
-            alt="Shoes"
-            className="rounded-xl h-14 w-14 fill-current text-white"
+            alt={dept_name || "Department Icon"}
+            className="w-full h-full object-contain filter group-hover:brightness-0 group-hover:invert transition-all duration-300"
           />
-          {/* </svg> */}
-          <div class="space-y-2">
-            <h3 class="font-bold text-white text-lg">{ dept_name}</h3>
-            <p class="text-sm text-muted-foreground text-white">
-              {description}
-            </p>
-          </div>
         </div>
 
-        {/* <header className="header">
-            <h2 className="title">GSAP ScrollSmoother in React</h2>
-            <button className="button" onClick={scrollTo}>
-              Jump to C
-            </button>
-          </header> */}
+        {/* Department Title & Description */}
+        <div className="space-y-2 mb-6">
+          <h3 className="font-bold text-slate-900 text-xl group-hover:text-emerald-600 transition-colors">
+            {dept_name}
+          </h3>
+          <p className="text-sm text-slate-600 leading-relaxed line-clamp-3">
+            {description}
+          </p>
+        </div>
       </div>
-    </div>
+
+      {/* Explore Department Link Indicator */}
+      <div className="flex items-center gap-2 text-sm font-semibold text-emerald-600 group-hover:text-emerald-700 pt-4 border-t border-slate-100 transition-colors">
+        <span>Explore Specialists</span>
+        <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+      </div>
+    </Link>
   );
 };
 
