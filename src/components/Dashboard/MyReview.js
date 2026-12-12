@@ -31,12 +31,13 @@ const MyReview = () => {
       formData.append("services", JSON.stringify(services));
 
       // Additional Doctor Information
-      formData.append(
-        "rating",
-        Number.isNaN(data.rating) ? "" : data.rating ?? ""
-      );
-      formData.append("experience", data.experience || "");
-      formData.append("patients", data.patients || "");
+      const ratingValue = Number.isNaN(data.rating) ? "" : data.rating ?? "";
+      const experienceValue = data.experience || "";
+      const patientsValue = data.patients || "";
+
+      formData.append("rating", ratingValue);
+      formData.append("experience", experienceValue);
+      formData.append("patients", patientsValue);
 
       // API Request
       const response = await fetch(
@@ -57,6 +58,25 @@ const MyReview = () => {
       if (!response.ok || !isSaved) {
         throw new Error(responseData.message || "Failed to save doctor");
       }
+
+      // Console all submitted and saved data after submit succeeds
+      console.log("========== SUBMITTED DOCTOR DATA ==========");
+      console.log("Raw Form Data:", data);
+      console.log("Formatted Doctor Payload:", {
+        name: data.name,
+        speciality: data.speciality,
+        qualifications: data.qualifications,
+        services,
+        rating: ratingValue,
+        experience: experienceValue,
+        patients: patientsValue,
+        file: data.file[0],
+      });
+      for (const [key, value] of formData.entries()) {
+        console.log(`FormData [${key}]:`, value);
+      }
+      console.log("Backend Response:", responseData);
+      console.log("==========================================");
 
       toast.success("Doctor saved successfully!");
       reset();
