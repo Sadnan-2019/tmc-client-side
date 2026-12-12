@@ -83,26 +83,41 @@ const Doctors = () => {
         </div>
 
         {/* Loading State */}
-        {loading ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {[1, 2, 3].map((n) => (
-              <div key={n} className="bg-slate-100 rounded-2xl h-96 animate-pulse p-6 border border-slate-200" />
-            ))}
+      {/* Loading State */}
+{loading ? (
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+        {[1, 2, 3, 4, 5, 6].map((n) => (
+          <div
+            key={n}
+            className="bg-white rounded-[22px] p-4 h-[440px] animate-pulse"
+          >
+            <div className="h-44 bg-slate-200 rounded-2xl mb-5" />
+            <div className="h-5 bg-slate-200 rounded w-3/4 mb-3" />
+            <div className="h-4 bg-slate-200 rounded w-1/2 mb-5" />
+            <div className="h-8 bg-slate-200 rounded-full mb-5" />
+            <div className="h-10 bg-slate-200 rounded mb-5" />
           </div>
+        ))}
+      </div>
+    ) : (
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 items-stretch">
+
+        {filteredDoctors.length > 0 ? (
+          filteredDoctors.map((doctor) => (
+            <Doctor
+              key={doctor._id || doctor.id}
+              doctor={doctor}
+            />
+          ))
         ) : (
-          /* 3-Column Doctors Grid Container */
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 items-stretch">
-            {filteredDoctors.length > 0 ? (
-              filteredDoctors.map((doctor) => (
-                <Doctor key={doctor._id || doctor.id} doctor={doctor} />
-              ))
-            ) : (
-              <div className="col-span-full text-center py-12 text-slate-500 bg-slate-50 rounded-2xl border border-slate-200">
-                No doctors found for this specialty right now.
-              </div>
-            )}
+          <div className="col-span-full text-center py-12 bg-white rounded-2xl text-slate-500">
+            No doctors found for this specialty right now.
           </div>
         )}
+
+      </div>
+    )}
+
 
         {/* View All Doctors Button */}
         <div className="pt-6 flex justify-center">
