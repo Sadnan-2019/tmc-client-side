@@ -57,8 +57,8 @@ const ManageDepartment = () => {
             <thead className="text-white">
               <tr className="text-xl">
                 <th>Sl No</th>
-                <th>Doctor Name</th>
-                <th>Department</th>
+                <th>Department Name</th>
+                <th>Department Description</th>
                 <th>Photo</th>
                 <th>Action</th>
               </tr>
